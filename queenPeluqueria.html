@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queens Peluquerías | Expertos en Belleza y Cuidado Personal</title>
+    
+    <!-- SEO Básico -->
+    <meta name="description" content="Queens Peluquerías en Córdoba Capital. Somos especialistas en belleza, cosmética y cuidado personal. Reservá tu turno en nuestras 4 sucursales.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37', // Oro clásico
+                            goldlight: '#F3E5AB',
+                            golddark: '#AA8C2C',
+                            dark: '#0A0A0A',
+                            darker: '#050505',
+                            gray: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-gold': 'linear-gradient(to right, #AA8C2C, #D4AF37, #AA8C2C)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles para detalles finos */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #D4AF37 0%, #F3E5AB 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gold-border {
+            border-image: linear-gradient(to right, #AA8C2C, #D4AF37) 1;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(5,5,5,0.7) 0%, rgba(10,10,10,0.9) 100%);
+        }
+
+        /* Animaciones */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* WA Button Pulse */
+        .wa-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans antialiased selection:bg-brand-gold selection:text-black">
+
+    <!-- Navegación -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-brand-darker/90 backdrop-blur-md border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="text-center">
+                        <i class="fa-solid fa-crown text-brand-gold text-2xl mb-1"></i>
+                        <h1 class="font-serif text-3xl tracking-widest text-brand-gold font-bold leading-none">QUEENS</h1>
+                        <p class="text-[10px] tracking-[0.3em] text-gray-400 mt-1 uppercase">Peluquería</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#servicios" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wider">Servicios</a>
+                    <a href="#sucursales" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wider">Sucursales</a>
+                    <a href="#comunidad" class="text-sm font-medium hover:text-brand-gold transition-colors uppercase tracking-wider">Comunidad</a>
+                    <button onclick="openWaModal()" class="bg-brand-gold hover:bg-brand-golddark text-black px-6 py-2 rounded-sm font-semibold transition-all duration-300 uppercase text-sm tracking-wider cursor-pointer">
+                        Reservar Turno
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-gold hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-darker border-b border-brand-gold/20 pb-6 pt-2">
+            <div class="px-4 space-y-4 flex flex-col">
+                <a href="#servicios" class="block text-center text-sm font-medium hover:text-brand-gold uppercase tracking-wider">Servicios</a>
+                <a href="#sucursales" class="block text-center text-sm font-medium hover:text-brand-gold uppercase tracking-wider">Sucursales</a>
+                <button onclick="openWaModal()" class="block w-full text-center bg-brand-gold text-black px-6 py-3 rounded-sm font-bold mt-4 cursor-pointer">RESERVAR TURNO</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center pt-20">
+        <!-- Imagen de fondo con overlay -->
+        <div class="absolute inset-0 z-0">
+            <!-- Usamos un placeholder de salón de belleza elegante -->
+            <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=2111&auto=format&fit=crop" alt="Salón de belleza" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in-up">
+            <span class="text-brand-gold font-medium tracking-[0.2em] uppercase text-sm mb-4 block">Belleza, Cosmética y Cuidado Personal</span>
+            <h2 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                El cuidado que tu <br> <span class="text-gradient-gold italic">cabello merece</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-2xl mx-auto">
+                Descubrí tu mejor versión en manos de profesionales. Tendencias, colorimetría y tratamientos premium en Córdoba Capital.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="openWaModal()" class="bg-gradient-gold text-black px-8 py-4 rounded-sm font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)] uppercase tracking-wide w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Solicitar Turno
+                </button>
+                <a href="#sucursales" class="border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-black px-8 py-4 rounded-sm font-bold text-lg transition-all duration-300 uppercase tracking-wide w-full sm:w-auto">
+                    Ver Sucursales
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+            <a href="#servicios" class="text-brand-gold opacity-70 hover:opacity-100">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Social Proof / Stats -->
+    <section class="border-y border-brand-gold/20 bg-brand-gray py-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-around items-center gap-8 text-center">
+            <div class="fade-in-up delay-100">
+                <p class="font-serif text-4xl text-brand-gold font-bold mb-2">16.4k+</p>
+                <p class="text-sm uppercase tracking-widest text-gray-400">Seguidoras en Instagram</p>
+            </div>
+            <div class="hidden md:block w-px h-16 bg-brand-gold/20"></div>
+            <div class="fade-in-up delay-200">
+                <p class="font-serif text-4xl text-brand-gold font-bold mb-2">5</p>
+                <p class="text-sm uppercase tracking-widest text-gray-400">Canales de Reserva</p>
+            </div>
+            <div class="hidden md:block w-px h-16 bg-brand-gold/20"></div>
+            <div class="fade-in-up delay-300">
+                <p class="font-serif text-4xl text-brand-gold font-bold mb-2">100%</p>
+                <p class="text-sm uppercase tracking-widest text-gray-400">Atención Personalizada</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <i class="fa-solid fa-gem text-brand-gold text-2xl mb-4"></i>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Nuestros Servicios</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light">Trabajamos con los mejores productos del mercado para garantizar resultados excepcionales y cuidar la salud de tu cabello.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-brand-gray group hover:-translate-y-2 transition-all duration-300 border border-white/5 hover:border-brand-gold/50 rounded-sm overflow-hidden relative">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://revistacoiffure.com/wp-content/uploads/2020/11/mechas-balayage.webp" alt="Colorimetría" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl mb-3 text-brand-gold">Colorimetría & Balayage</h3>
+                        <p class="text-gray-400 font-light text-sm mb-6">Diseñamos el color perfecto para vos. Técnicas en tendencia, mechas, babylights y cambios de look completos cuidando la fibra capilar.</p>
+                        <button onclick="openWaModal()" class="text-white hover:text-brand-gold text-sm font-semibold uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer">
+                            Consultar <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-brand-gray group hover:-translate-y-2 transition-all duration-300 border border-white/5 hover:border-brand-gold/50 rounded-sm overflow-hidden relative">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://stylelovely.com/wp-content/uploads/2025/12/Cortes-de-pelo-Stylelovely.png" alt="Cortes y Tendencia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl mb-3 text-brand-gold">Cortes Tendencia 2026</h3>
+                        <p class="text-gray-400 font-light text-sm mb-6">Asesoramiento de imagen personalizado. Encontramos el corte que mejor resalte tus facciones y se adapte a tu estilo de vida.</p>
+                        <button onclick="openWaModal()" class="text-white hover:text-brand-gold text-sm font-semibold uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer">
+                            Consultar <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-brand-gray group hover:-translate-y-2 transition-all duration-300 border border-white/5 hover:border-brand-gold/50 rounded-sm overflow-hidden relative">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=2000&auto=format&fit=crop" alt="Tratamientos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl mb-3 text-brand-gold">Tratamientos Capilares</h3>
+                        <p class="text-gray-400 font-light text-sm mb-6">Nutrición profunda, botox capilar, alisados y baños de crema con líneas exclusivas para restaurar el brillo y la suavidad.</p>
+                        <button onclick="openWaModal()" class="text-white hover:text-brand-gold text-sm font-semibold uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer">
+                            Consultar <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Intermedio -->
+    <section class="py-20 relative bg-brand-gold flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="font-serif text-3xl md:text-5xl text-black font-bold mb-6">¿Lista para tu transformación?</h2>
+            <p class="text-black/80 font-medium text-lg mb-8 max-w-2xl mx-auto">Vení a vivir la experiencia Queens. Nuestro equipo de profesionales está listo para asesorarte.</p>
+            <button onclick="openWaModal()" class="bg-black text-brand-gold px-10 py-4 rounded-sm font-bold text-lg hover:bg-brand-dark transition-colors duration-300 uppercase tracking-widest inline-flex items-center gap-3 cursor-pointer">
+                <i class="fa-regular fa-calendar-check"></i> Agendar Cita
+            </button>
+        </div>
+    </section>
+
+    <!-- Sucursales Section -->
+    <section id="sucursales" class="py-24 bg-brand-dark border-t border-brand-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <i class="fa-solid fa-map-location-dot text-brand-gold text-2xl mb-4"></i>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Nuestras Sucursales</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto mb-6"></div>
+                <p class="text-gray-400 font-light">Elegí la ubicación y el canal que te quede más cómodo.</p>
+            </div>
+
+            <!-- Grilla adaptada con Flexbox para que todas las tarjetas mantengan su tamaño y se centren solas -->
+            <div class="flex flex-wrap justify-center gap-6">
+                <!-- Sucursal 1 -->
+                <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-brand-gray p-8 rounded-sm border border-white/5 hover:border-brand-gold transition-colors relative group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-black text-xs font-bold px-3 py-1 uppercase tracking-wider">Centro</div>
+                    <i class="fa-solid fa-location-dot text-3xl text-brand-gold mb-4 group-hover:-translate-y-1 transition-transform"></i>
+                    <h3 class="font-serif text-xl mb-2">Sucre</h3>
+                    <p class="text-gray-400 font-light text-sm mb-6">Sucre 46<br>Córdoba Capital</p>
+                    <a href="https://api.whatsapp.com/send/?phone=3512430417&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="w-full block text-center border border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-black py-2 text-sm uppercase tracking-wider transition-colors">Reservar aquí</a>
+                </div>
+
+                <!-- Sucursal 2 -->
+                <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-brand-gray p-8 rounded-sm border border-white/5 hover:border-brand-gold transition-colors relative group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-black text-xs font-bold px-3 py-1 uppercase tracking-wider">Centro</div>
+                    <i class="fa-solid fa-location-dot text-3xl text-brand-gold mb-4 group-hover:-translate-y-1 transition-transform"></i>
+                    <h3 class="font-serif text-xl mb-2">Corrientes</h3>
+                    <p class="text-gray-400 font-light text-sm mb-6">Corrientes 463<br>Córdoba Capital</p>
+                    <a href="https://api.whatsapp.com/send/?phone=3512291890&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="w-full block text-center border border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-black py-2 text-sm uppercase tracking-wider transition-colors">Reservar aquí</a>
+                </div>
+
+                <!-- Sucursal 3 -->
+                <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-brand-gray p-8 rounded-sm border border-white/5 hover:border-brand-gold transition-colors relative group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-black text-xs font-bold px-3 py-1 uppercase tracking-wider">Zona Norte</div>
+                    <i class="fa-solid fa-location-dot text-3xl text-brand-gold mb-4 group-hover:-translate-y-1 transition-transform"></i>
+                    <h3 class="font-serif text-xl mb-2">Alto Villa Sol</h3>
+                    <p class="text-gray-400 font-light text-sm mb-6">Complejo GAMA<br>Córdoba Capital</p>
+                    <a href="https://api.whatsapp.com/send/?phone=3516793091&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="w-full block text-center border border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-black py-2 text-sm uppercase tracking-wider transition-colors">Reservar aquí</a>
+                </div>
+                
+                <!-- Sucursal 4 -->
+                <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-brand-gray p-8 rounded-sm border border-white/5 hover:border-brand-gold transition-colors relative group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-black text-xs font-bold px-3 py-1 uppercase tracking-wider">Centro</div>
+                    <i class="fa-brands fa-whatsapp text-3xl text-brand-gold mb-4 group-hover:-translate-y-1 transition-transform"></i>
+                    <h3 class="font-serif text-xl mb-2">Montevideo (Línea 1)</h3>
+                    <p class="text-gray-400 font-light text-sm mb-6">Montevideo 15<br>Córdoba Capital</p>
+                    <a href="https://api.whatsapp.com/send/?phone=3518622805&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="w-full block text-center border border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-black py-2 text-sm uppercase tracking-wider transition-colors">Reservar aquí</a>
+                </div>
+
+                <!-- Sucursal 5 -->
+                <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-brand-gray p-8 rounded-sm border border-white/5 hover:border-brand-gold transition-colors relative group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-black text-xs font-bold px-3 py-1 uppercase tracking-wider">Centro</div>
+                    <i class="fa-brands fa-whatsapp text-3xl text-brand-gold mb-4 group-hover:-translate-y-1 transition-transform"></i>
+                    <h3 class="font-serif text-xl mb-2">Montevideo (Línea 2)</h3>
+                    <p class="text-gray-400 font-light text-sm mb-6">Montevideo 15<br>Córdoba Capital</p>
+                    <a href="https://api.whatsapp.com/send/?phone=3518646311&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" class="w-full block text-center border border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-black py-2 text-sm uppercase tracking-wider transition-colors">Reservar aquí</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Secion -->
+    <section id="comunidad" class="py-16 bg-brand-gray border-t border-brand-gold/10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="font-serif text-3xl font-bold mb-4">Seguinos en Instagram</h2>
+            <a href="https://www.instagram.com/queenspeluquerias/?hl=es-la" target="_blank" class="inline-flex items-center gap-2 text-brand-gold hover:text-white transition-colors text-lg mb-10">
+                @queenspeluquerias <i class="fa-brands fa-instagram"></i>
+            </a>
+            
+            <!-- Grid simulado de Instagram -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                <a href="https://www.instagram.com/queenspeluquerias/?hl=es-la" target="_blank" class="aspect-square bg-brand-dark overflow-hidden group block">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Herramientas Peluquería">
+                </a>
+                <a href="https://www.instagram.com/queenspeluquerias/?hl=es-la" target="_blank" class="aspect-square bg-brand-dark overflow-hidden group block">
+                    <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Trabajo Queens - Secado">
+                </a>
+                <a href="https://www.instagram.com/queenspeluquerias/?hl=es-la" target="_blank" class="aspect-square bg-brand-dark overflow-hidden group block">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Salón Queens">
+                </a>
+                <a href="https://www.instagram.com/queenspeluquerias/?hl=es-la" target="_blank" class="aspect-square bg-brand-dark overflow-hidden group block">
+                    <img src="https://salon224.com/wp-content/uploads/2024/01/ColorBlog.webp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-70 group-hover:opacity-100" alt="Trabajo Queens - Color">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darker pt-16 pb-8 border-t border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                    <i class="fa-solid fa-crown text-brand-gold"></i>
+                    <h2 class="font-serif text-2xl tracking-widest text-brand-gold font-bold">QUEENS</h2>
+                </div>
+                <p class="text-gray-500 text-sm">Belleza, cosmética y cuidado personal en Córdoba Capital.</p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="https://www.instagram.com/queenspeluquerias/?hl=es-la" target="_blank" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-brand-gold hover:text-black hover:border-brand-gold transition-all">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/5493518622805" target="_blank" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-brand-gold hover:text-black hover:border-brand-gold transition-all">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-8 pt-8 border-t border-gray-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-600 text-xs">&copy; 2026 Queens Peluquerías. Todos los derechos reservados.</p>
+            <p class="text-gray-600 text-xs mt-2 md:mt-0">Diseñado para generar resultados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <button onclick="openWaModal()" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg z-50 hover:scale-110 transition-transform duration-300 wa-pulse cursor-pointer" aria-label="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- Modal de Selección de Sucursal para WhatsApp -->
+    <div id="wa-modal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-brand-gray border border-brand-gold rounded-sm p-6 w-full max-w-md relative transform scale-95 transition-transform duration-300" id="wa-modal-content">
+            <button onclick="closeWaModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-[#25D366]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-brands fa-whatsapp text-4xl text-[#25D366]"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-brand-gold mb-2">Elegí tu sucursal</h3>
+                <p class="text-sm text-gray-400">Seleccioná a qué sucursal te gustaría enviarle un mensaje para reservar tu turno.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <a href="https://api.whatsapp.com/send/?phone=3512430417&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" onclick="closeWaModal()" class="block w-full border border-white/10 hover:border-brand-gold bg-brand-dark hover:bg-brand-gold hover:text-black p-4 rounded-sm transition-all duration-300 group">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg">Sucre</span>
+                        <span class="text-xs tracking-wider uppercase opacity-70 group-hover:opacity-100">Centro</span>
+                    </div>
+                    <p class="text-left text-xs text-gray-400 group-hover:text-black/70 mt-1">Sucre 46</p>
+                </a>
+                
+                <a href="https://api.whatsapp.com/send/?phone=3512291890&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" onclick="closeWaModal()" class="block w-full border border-white/10 hover:border-brand-gold bg-brand-dark hover:bg-brand-gold hover:text-black p-4 rounded-sm transition-all duration-300 group">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg">Corrientes</span>
+                        <span class="text-xs tracking-wider uppercase opacity-70 group-hover:opacity-100">Centro</span>
+                    </div>
+                    <p class="text-left text-xs text-gray-400 group-hover:text-black/70 mt-1">Corrientes 463</p>
+                </a>
+                
+                <a href="https://api.whatsapp.com/send/?phone=3516793091&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" onclick="closeWaModal()" class="block w-full border border-white/10 hover:border-brand-gold bg-brand-dark hover:bg-brand-gold hover:text-black p-4 rounded-sm transition-all duration-300 group">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg">Alto Villa Sol</span>
+                        <span class="text-xs tracking-wider uppercase opacity-70 group-hover:opacity-100">Zona Norte</span>
+                    </div>
+                    <p class="text-left text-xs text-gray-400 group-hover:text-black/70 mt-1">Complejo GAMA</p>
+                </a>
+
+                <a href="https://api.whatsapp.com/send/?phone=3518622805&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" onclick="closeWaModal()" class="block w-full border border-white/10 hover:border-brand-gold bg-brand-dark hover:bg-brand-gold hover:text-black p-4 rounded-sm transition-all duration-300 group">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg">Montevideo (Línea 1)</span>
+                        <span class="text-xs tracking-wider uppercase opacity-70 group-hover:opacity-100">Centro</span>
+                    </div>
+                    <p class="text-left text-xs text-gray-400 group-hover:text-black/70 mt-1">Montevideo 15</p>
+                </a>
+
+                <a href="https://api.whatsapp.com/send/?phone=3518646311&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" onclick="closeWaModal()" class="block w-full border border-white/10 hover:border-brand-gold bg-brand-dark hover:bg-brand-gold hover:text-black p-4 rounded-sm transition-all duration-300 group">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg">Montevideo (Línea 2)</span>
+                        <span class="text-xs tracking-wider uppercase opacity-70 group-hover:opacity-100">Centro</span>
+                    </div>
+                    <p class="text-left text-xs text-gray-400 group-hover:text-black/70 mt-1">Montevideo 15</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Modal Logic
+        function openWaModal() {
+            const modal = document.getElementById('wa-modal');
+            const content = document.getElementById('wa-modal-content');
+            modal.classList.remove('hidden');
+            
+            // Timeout pequeño para permitir que la transición de opacidad suceda después del display block
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+            
+            // Si el menú mobile estaba abierto, cerrarlo
+            menu.classList.add('hidden');
+        }
+
+        function closeWaModal() {
+            const modal = document.getElementById('wa-modal');
+            const content = document.getElementById('wa-modal-content');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        // Cerrar modal al hacer click afuera
+        document.getElementById('wa-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeWaModal();
+            }
+        });
+
+        // Animación simple de aparición al hacer scroll (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos que no están en el viewport inicial
+        document.querySelectorAll('section > div > div, .grid > div').forEach(el => {
+            if(!el.classList.contains('fade-in-up')) {
+                el.style.opacity = '0'; // Ocultar inicialmente
+                observer.observe(el);
+            }
+        });
+    </script>
+</body>
+</html>
